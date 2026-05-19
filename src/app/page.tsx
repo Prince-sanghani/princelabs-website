@@ -337,242 +337,700 @@ export default function PrinceLabsLanding() {
       </div>
 
       {/* ── NAVBAR ──────────────────────────────────────────────────────── */}
-      <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "bg-[#04040a]/85 backdrop-blur-2xl border-b border-white/[0.06] py-3" : "py-5"}`}>
-        <div className="max-w-7xl mx-auto px-6 xl:px-10 flex items-center justify-between">
-          {/* Logo */}
-          <a href="#home" className="flex items-center gap-2.5 group">
-            <div className="relative w-9 h-9 rounded-xl overflow-hidden flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-violet-700" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <span className="text-[15px] font-bold tracking-tight">PrinceLabs</span>
+{/* ── PREMIUM FLOATING NAVBAR ───────────────────────────────────── */}
+<header className="fixed top-5 inset-x-0 z-50 px-4 md:px-6">
+  <div
+    className={`max-w-6xl mx-auto transition-all duration-500 ${
+      scrolled
+        ? "bg-[#070710]/80 border-white/[0.08] shadow-[0_10px_50px_rgba(0,0,0,0.45)]"
+        : "bg-[#070710]/55 border-white/[0.06]"
+    } backdrop-blur-2xl border rounded-2xl`}
+  >
+    <div className="h-[72px] px-5 md:px-7 flex items-center justify-between">
+
+      {/* LOGO */}
+      <a
+        href="#home"
+        className="flex items-center gap-3 group relative"
+      >
+        <div className="relative w-10 h-10 rounded-2xl overflow-hidden">
+          {/* glow */}
+          <div className="absolute inset-0 bg-gradient-to-br from-violet-500 via-indigo-500 to-fuchsia-500" />
+
+          {/* inner shine */}
+          <div className="absolute inset-[1px] rounded-2xl bg-black/20 backdrop-blur-sm" />
+
+          {/* icon */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* outer glow */}
+          <div className="absolute -inset-2 bg-violet-500/30 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        </div>
+
+        <div className="flex flex-col">
+          <span className="text-[16px] font-bold tracking-[-0.02em] text-white">
+            PrinceLabs
+          </span>
+          <span className="text-[10px] text-white/35 tracking-[0.18em] uppercase">
+            AI Product Studio
+          </span>
+        </div>
+      </a>
+
+      {/* DESKTOP NAV */}
+      <nav className="hidden lg:flex items-center gap-8">
+        {NAV.map(({ href, label }, i) => (
+          <a
+            key={href}
+            href={href}
+            className={`group relative text-[14px] font-medium tracking-[0.02em] transition-all duration-300 ${
+              i === 0
+                ? "text-white"
+                : "text-white/55 hover:text-white"
+            }`}
+          >
+            {label}
+
+            {/* hover line */}
+            <span className="absolute left-0 -bottom-2 h-px w-0 bg-gradient-to-r from-violet-400 to-fuchsia-400 transition-all duration-300 group-hover:w-full" />
+
+            {/* active dot */}
+            {i === 0 && (
+              <span className="absolute left-1/2 -bottom-[9px] h-1 w-1 -translate-x-1/2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(139,92,246,0.9)]" />
+            )}
+          </a>
+        ))}
+      </nav>
+
+      {/* RIGHT CTA */}
+      <div className="hidden lg:flex items-center gap-3">
+
+        {/* ghost button */}
+        <a
+          href="#contact"
+          className="h-11 px-5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] text-[13px] font-medium text-white/70 hover:text-white transition-all duration-300 inline-flex items-center justify-center"
+        >
+          Contact
+        </a>
+
+        {/* main button */}
+        <a
+          href="#products"
+          className="group relative h-11 px-6 rounded-xl overflow-hidden inline-flex items-center justify-center text-[13px] font-semibold text-white transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+        >
+          {/* gradient */}
+          <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />
+
+          {/* glow */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-violet-500/50" />
+
+          {/* shine */}
+          <div className="absolute inset-0 opacity-40 bg-[linear-gradient(120deg,transparent_20%,rgba(255,255,255,0.35)_50%,transparent_80%)] bg-[length:200%_100%] group-hover:animate-[shimmer_2s_linear_infinite]" />
+
+          <span className="relative z-10 flex items-center gap-2">
+            Get in Touch
+
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            >
+              <path
+                d="M2 7h10M8 3l4 4-4 4"
+                stroke="white"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      {/* MOBILE MENU BUTTON */}
+      <button
+        className="lg:hidden relative w-11 h-11 rounded-xl border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-white/70 hover:text-white hover:bg-white/[0.06] transition-all duration-300"
+        onClick={() => setMenuOpen((o) => !o)}
+        aria-label="Menu"
+      >
+        <div className="relative w-5 h-5">
+          <span
+            className={`absolute left-0 top-1 block h-px w-5 bg-current transition-all duration-300 ${
+              menuOpen ? "rotate-45 top-2.5" : ""
+            }`}
+          />
+          <span
+            className={`absolute left-0 top-2.5 block h-px w-5 bg-current transition-all duration-300 ${
+              menuOpen ? "opacity-0" : ""
+            }`}
+          />
+          <span
+            className={`absolute left-0 top-4 block h-px w-5 bg-current transition-all duration-300 ${
+              menuOpen ? "-rotate-45 top-2.5" : ""
+            }`}
+          />
+        </div>
+      </button>
+    </div>
+
+    {/* MOBILE MENU */}
+    <div
+      className={`lg:hidden overflow-hidden transition-all duration-500 ${
+        menuOpen
+          ? "max-h-[500px] opacity-100"
+          : "max-h-0 opacity-0"
+      }`}
+    >
+      <div className="px-5 pb-5 pt-2 border-t border-white/[0.06]">
+        <div className="flex flex-col gap-2">
+          {NAV.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              className="rounded-xl px-4 py-3 text-[14px] font-medium text-white/60 hover:text-white hover:bg-white/[0.04] transition-all duration-300"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3">
+          <a
+            href="#contact"
+            className="h-11 rounded-xl border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-[13px] font-medium text-white/75"
+          >
+            Contact
           </a>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-7">
-            {NAV.map(({ href, label }) => (
-              <a key={href} href={href} className="text-[13px] text-white/45 hover:text-white/90 transition-colors duration-200 font-medium">{label}</a>
-            ))}
-          </nav>
+          <a
+            href="#products"
+            className="h-11 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-[13px] font-semibold text-white shadow-[0_8px_30px_rgba(139,92,246,0.35)]"
+          >
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <a href="#contact" className="text-[13px] px-5 py-2 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] transition text-white/70 font-medium">
-              Contact
-            </a>
-            <a href="#products" className="text-[13px] px-5 py-2 rounded-xl font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background:"linear-gradient(135deg,#6366f1,#8b5cf6,#a855f7)", boxShadow:"0 4px 20px rgba(99,102,241,.3)" }}>
-              Get in Touch
-            </a>
-          </div>
+{/* ═══════════════════════════════════════════════════════════════
+    FINAL PREMIUM HERO
+═══════════════════════════════════════════════════════════════ */}
 
-          {/* Mobile */}
-          <button className="md:hidden text-white/50 hover:text-white" onClick={() => setMenuOpen(o => !o)} aria-label="Menu">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              {menuOpen
-                ? <><line x1="3" y1="3" x2="19" y2="19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><line x1="19" y1="3" x2="3" y2="19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></>
-                : <><line x1="3" y1="6" x2="19" y2="6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><line x1="3" y1="11" x2="19" y2="11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><line x1="3" y1="16" x2="19" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></>
-              }
+<section
+  id="home"
+  className="
+    relative
+    min-h-screen
+    overflow-hidden
+    pt-[140px]
+    pb-24
+    px-5
+    md:px-8
+  "
+>
+
+  {/* BACKGROUND */}
+  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+
+    {/* main glow */}
+    <div className="absolute top-[8%] right-[8%] w-[850px] h-[850px] rounded-full bg-violet-600/20 blur-[160px]" />
+
+    {/* secondary glow */}
+    <div className="absolute bottom-[-10%] left-[25%] w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px]" />
+
+    {/* vignette */}
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.75)_100%)]" />
+
+    {/* grid */}
+    <div
+      className="absolute inset-0 opacity-[0.012]"
+      style={{
+        backgroundImage: `
+          linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)
+        `,
+        backgroundSize: "52px 52px",
+        maskImage:
+          "radial-gradient(circle at center, white, transparent 90%)",
+      }}
+    />
+  </div>
+
+  {/* CONTENT */}
+  <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-center">
+
+    {/* LEFT */}
+    <div className="max-w-[620px]">
+
+      {/* BADGE */}
+      <div className="
+        inline-flex
+        items-center
+        gap-2
+        rounded-full
+        border
+        border-violet-500/20
+        bg-violet-500/[0.06]
+        backdrop-blur-xl
+        px-5
+        py-2
+        mb-8
+      ">
+        <div className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+
+        <span className="
+          text-[11px]
+          tracking-[0.16em]
+          uppercase
+          font-semibold
+          text-violet-200
+        ">
+          AI-Powered Productivity Company
+        </span>
+      </div>
+
+      {/* HEADING */}
+      <h1
+        className="
+          font-black
+          leading-[0.92]
+          tracking-[-0.06em]
+        "
+        style={{
+          fontSize: "clamp(4rem,7vw,7rem)",
+        }}
+      >
+        <span className="block text-white">
+          AI-powered
+        </span>
+
+        <span className="block text-white">
+          tools for
+        </span>
+
+        <span className="
+          block
+          bg-gradient-to-r
+          from-violet-400
+          via-fuchsia-400
+          to-cyan-400
+          bg-clip-text
+          text-transparent
+        ">
+          productivity.
+        </span>
+      </h1>
+
+      {/* DESC */}
+      <p className="
+        mt-7
+        text-[15px]
+        leading-[1.9]
+        text-white/40
+        max-w-[540px]
+      ">
+        PrinceLabs builds intelligent apps, digital products,
+        and AI-powered experiences designed to simplify
+        modern workflows and elevate productivity.
+      </p>
+
+      {/* BUTTONS */}
+      <div className="mt-9 flex flex-wrap items-center gap-4">
+
+        {/* PRIMARY */}
+        <a
+          href="#products"
+          className="
+            group
+            relative
+            h-[54px]
+            px-7
+            rounded-2xl
+            overflow-hidden
+            inline-flex
+            items-center
+            justify-center
+            text-[14px]
+            font-semibold
+            text-white
+            transition-all
+            duration-300
+            hover:scale-[1.02]
+          "
+        >
+
+          {/* gradient */}
+          <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />
+
+          {/* glow */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-violet-500/50" />
+
+          <span className="relative z-10 flex items-center gap-3">
+            Explore Products
+
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              <path
+                d="M2 7.5h11M9 3l4 4.5-4 4.5"
+                stroke="white"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
-          </button>
+          </span>
+        </a>
+
+        {/* SECONDARY */}
+        <a
+          href="#solutions"
+          className="
+            h-[54px]
+            px-7
+            rounded-2xl
+            border
+            border-white/[0.08]
+            bg-white/[0.03]
+            hover:bg-white/[0.06]
+            transition-all
+            duration-300
+            inline-flex
+            items-center
+            gap-3
+            text-[14px]
+            font-medium
+            text-white/75
+            hover:text-white
+          "
+        >
+          Join Ecosystem
+
+          <div className="
+            w-7
+            h-7
+            rounded-full
+            border
+            border-white/10
+            bg-white/[0.04]
+            flex
+            items-center
+            justify-center
+          ">
+            →
+          </div>
+        </a>
+      </div>
+
+      {/* SOCIAL */}
+      <div className="mt-10 flex items-center gap-5">
+
+        {/* avatars */}
+        <div className="flex -space-x-3">
+          {[
+            "from-violet-500 to-fuchsia-500",
+            "from-cyan-500 to-blue-500",
+            "from-pink-500 to-rose-500",
+            "from-amber-500 to-orange-500",
+          ].map((g, i) => (
+            <div
+              key={i}
+              className={`
+                w-10
+                h-10
+                rounded-full
+                border-2
+                border-[#04040a]
+                bg-gradient-to-br
+                ${g}
+              `}
+            />
+          ))}
         </div>
 
-        {menuOpen && (
-          <div className="md:hidden mt-2 mx-4 rounded-2xl border border-white/[0.08] bg-[#07070f]/95 backdrop-blur-xl p-4 space-y-2">
-            {NAV.map(({ href, label }) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)} className="block text-[13px] text-white/55 hover:text-white py-2 px-2 transition font-medium">{label}</a>
-            ))}
-            <div className="pt-3 border-t border-white/[0.08]">
-              <a href="#products" onClick={() => setMenuOpen(false)} className="block text-center text-[13px] py-2.5 rounded-xl font-semibold"
-                style={{ background:"linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
-                Get in Touch
-              </a>
+        {/* rating */}
+        <div>
+          <div className="flex items-center gap-2">
+
+            <div className="flex text-fuchsia-400 text-[16px]">
+              ★★★★★
             </div>
+
+            <span className="text-[14px] font-semibold text-white">
+              Trusted by 5,000+ users
+            </span>
           </div>
-        )}
-      </header>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          HERO
-      ══════════════════════════════════════════════════════════════════ */}
-      <section id="home" className="relative z-10 min-h-screen flex flex-col justify-center px-6 xl:px-10 pt-24 pb-16 overflow-hidden">
-
-        {/* Decorative rotating rings */}
-        <div className="absolute right-[5%] top-[10%] pointer-events-none hidden lg:block">
-          <div className="hero-ring" style={{ width:420, height:420, position:"absolute", top:"-10%", right:0 }} />
-          <div className="hero-ring-2" style={{ width:320, height:320, position:"absolute", top:"8%", right:"6%" }} />
+          <p className="text-[12px] text-white/35 mt-1">
+            across the globe
+          </p>
         </div>
+      </div>
+    </div>
 
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[1fr_.9fr] gap-14 xl:gap-20 items-center">
+    {/* RIGHT VISUAL */}
+    <div className="
+      relative
+      hidden
+      lg:flex
+      items-center
+      justify-center
+      h-[760px]
+    ">
 
-          {/* LEFT copy */}
-          <div>
-            {/* Badge */}
-            <div className={`fade-up ${ready?"go":""} inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/[0.07] px-4 py-1.5 text-xs text-indigo-300 mb-9 font-medium`}
-              style={{ animationDelay:"0ms" }}>
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inset-0 rounded-full bg-indigo-400" style={{ animation:"ping2 1.4s ease-out infinite" }} />
-                <span className="relative rounded-full h-1.5 w-1.5 bg-indigo-400" />
-              </span>
-              AI-Powered Productivity Company
-            </div>
+      {/* CENTER GLOW */}
+      <div className="
+        absolute
+        inset-0
+        flex
+        items-center
+        justify-center
+      ">
+        <div className="
+          w-[700px]
+          h-[700px]
+          rounded-full
+          bg-violet-500/20
+          blur-[140px]
+        " />
+      </div>
 
-            {/* Headline */}
-            <h1 className="font-black leading-[1.03] tracking-[-0.02em] mb-0"
-              style={{ fontSize:"clamp(2.8rem,5.5vw,5.2rem)" }}>
-              <span className={`fade-up ${ready?"go":""} block`} style={{ animationDelay:"60ms" }}>AI-powered tools</span>
-              <span className={`fade-up ${ready?"go":""} block`} style={{ animationDelay:"140ms" }}>for modern</span>
-              <span className={`fade-up ${ready?"go":""} block shimmer-text`} style={{ animationDelay:"220ms" }}>productivity.</span>
-            </h1>
+      {/* ORBITS */}
+      <div className="
+        absolute
+        w-[620px]
+        h-[620px]
+        rounded-full
+        border
+        border-violet-500/10
+      " />
 
-            <p className={`fade-up ${ready?"go":""} mt-7 text-white/45 max-w-[480px] leading-[1.8] text-base`}
-              style={{ animationDelay:"380ms" }}>
-              PrinceLabs builds intelligent apps, digital products, and AI-powered experiences designed to simplify modern workflows.
-            </p>
+      <div className="
+        absolute
+        w-[520px]
+        h-[520px]
+        rounded-full
+        border
+        border-cyan-400/10
+      " />
 
-            {/* CTAs */}
-            <div className={`fade-up ${ready?"go":""} mt-9 flex flex-wrap gap-4`} style={{ animationDelay:"500ms" }}>
-              <a href="#products" className="group relative inline-flex items-center gap-2.5 rounded-2xl px-7 py-3.5 font-bold text-[13px] overflow-hidden text-white"
-                style={{ background:"linear-gradient(135deg,#6366f1,#8b5cf6,#a855f7)", boxShadow:"0 6px 30px rgba(99,102,241,.35)" }}>
-                <span>Explore Products</span>
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" className="group-hover:translate-x-0.5 transition-transform">
-                  <path d="M2 7.5h11M9 3l4 4.5-4 4.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
-              <a href="#solutions" className="inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-white/[0.04] px-7 py-3.5 font-semibold text-[13px] text-white/70 hover:bg-white/[0.08] hover:text-white transition-all duration-300">
-                Join the Ecosystem
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-                  <path d="M2 7.5h11M9 3l4 4.5-4 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
-            </div>
+      {/* PLATFORM GLOW */}
+      <div className="
+        absolute
+        bottom-[14%]
+        left-1/2
+        -translate-x-1/2
+        w-[440px]
+        h-[120px]
+        rounded-full
+        bg-violet-500/30
+        blur-[80px]
+      " />
 
-            {/* Social proof */}
-            <div className={`fade-up ${ready?"go":""} mt-10 flex items-center gap-4`} style={{ animationDelay:"620ms" }}>
-              <div className="flex -space-x-2">
-                {["#8b5cf6","#06b6d4","#ec4899","#f59e0b"].map((c,i) => (
-                  <div key={i} className="w-8 h-8 rounded-full border-2 border-[#04040a] flex items-center justify-center text-[10px] font-bold"
-                    style={{ background:`linear-gradient(135deg,${c},${c}88)` }}>
-                    {["A","B","C","D"][i]}
-                  </div>
-                ))}
-              </div>
-              <div>
-                <p className="text-[13px] font-semibold text-white/80">Trusted by 5,000+ users</p>
-                <p className="text-[11px] text-white/30">across the globe</p>
-              </div>
-            </div>
-          </div>
+      {/* IMAGE */}
+      <div className="
+        relative
+        z-20
+        flex
+        items-center
+        justify-center
+      ">
 
-          {/* RIGHT — Phone mockup visual */}
-          <div className={`fade-up ${ready?"go":""} relative flex items-center justify-center`}
-            style={{ animationDelay:"250ms", minHeight:460 }}>
+        {/* image glow */}
+        <div className="
+          absolute
+          inset-0
+          scale-[1.08]
+          bg-violet-500/20
+          blur-[70px]
+        " />
 
-            {/* Glow platform circle */}
-            <div className="absolute bottom-[8%] left-1/2 -translate-x-1/2 w-80 h-12 rounded-full"
-              style={{ background:"radial-gradient(ellipse,rgba(99,102,241,.6),transparent 70%)", filter:"blur(22px)", animation:"orb 4s ease-in-out infinite" }} />
+        <img
+          src="/hero-mockup-1.png"
+          alt="PrinceLabs Apps"
+          className="
+            relative
+            z-10
+            w-[1000px]
+            object-contain
+            drop-shadow-[0_60px_100px_rgba(0,0,0,0.9)]
+          "
+        />
+      </div>
 
-            {/* Phone 1 — center back */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
-              style={{ animation:"floatY2 5s ease-in-out infinite 0.3s" }}>
-              <div className="w-[150px] h-[290px] rounded-[28px] border border-white/15 overflow-hidden shadow-2xl shadow-violet-900/40"
-                style={{ background:"linear-gradient(160deg,#0d0d1f,#0a0a18)", boxShadow:"0 30px 80px rgba(99,102,241,.3),inset 0 1px 0 rgba(255,255,255,.07)" }}>
-                <div className="h-6 bg-gradient-to-r from-indigo-500/80 to-violet-600/80 flex items-center px-3 gap-1">
-                  <div className="w-1 h-1 rounded-full bg-white/60"/>
-                  <span className="text-[7px] text-white/80 font-semibold flex-1 text-center">AI Notes</span>
-                </div>
-                <div className="p-3 space-y-2">
-                  <div className="rounded-xl p-2.5" style={{ background:"rgba(139,92,246,.12)", border:"1px solid rgba(139,92,246,.2)" }}>
-                    <p className="text-[8px] font-bold text-violet-300 mb-1">Smart Notes</p>
-                    <p className="text-[7px] text-white/40 leading-relaxed">Better Thinking</p>
-                    <div className="mt-2 w-10 h-10 mx-auto rounded-xl flex items-center justify-center" style={{ background:"rgba(139,92,246,.2)" }}>
-                      <span className="text-lg">🧠</span>
-                    </div>
-                  </div>
-                  <div className="h-1 rounded-full bg-white/5 overflow-hidden">
-                    <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500"/>
-                  </div>
-                  <div className="grid grid-cols-2 gap-1">
-                    {["Summary","Tags","Voice","Sync"].map(t => (
-                      <div key={t} className="rounded-lg py-1 px-1.5 text-center text-[6px] text-white/40" style={{ background:"rgba(255,255,255,.03)" }}>{t}</div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* FLOATING CUBE */}
+      <div className="
+        absolute
+        top-[18%]
+        left-[8%]
+        rotate-[-12deg]
+        animate-[floatY_7s_ease-in-out_infinite]
+      ">
 
-            {/* Phone 2 — left */}
-            <div className="absolute z-20"
-              style={{ left:"2%", top:"5%", animation:"floatY 6s ease-in-out infinite" }}>
-              <div className="w-[130px] h-[250px] rounded-[24px] border border-white/10 overflow-hidden shadow-xl"
-                style={{ background:"linear-gradient(160deg,#0a0d1a,#080810)", boxShadow:"0 20px 60px rgba(6,182,212,.2),inset 0 1px 0 rgba(255,255,255,.06)" }}>
-                <div className="h-5 bg-gradient-to-r from-cyan-500/70 to-blue-600/70 flex items-center px-2.5 gap-1">
-                  <span className="text-[6px] text-white/90 font-semibold flex-1 text-center">📄 MergePDF</span>
-                </div>
-                <div className="p-2.5 space-y-2">
-                  <div className="rounded-xl p-2 text-center" style={{ background:"rgba(6,182,212,.1)", border:"1px solid rgba(6,182,212,.2)" }}>
-                    <p className="text-[8px] font-bold text-cyan-300">Fast.</p>
-                    <p className="text-[8px] font-bold text-cyan-300">Secure.</p>
-                    <p className="text-[8px] font-bold text-cyan-300">Offline.</p>
-                    <div className="mt-2 text-2xl">📄</div>
-                  </div>
-                  <div className="rounded-lg p-1.5 flex items-center justify-center gap-1 text-[6px] text-white/50" style={{ background:"rgba(255,255,255,.04)", border:"1px solid rgba(255,255,255,.06)" }}>
-                    <span>✓ No Upload Required</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div className="
+          w-[84px]
+          h-[84px]
+          rounded-[24px]
+          border
+          border-violet-400/20
+          bg-gradient-to-br
+          from-violet-500/30
+          to-indigo-500/10
+          backdrop-blur-2xl
+          shadow-[0_0_50px_rgba(139,92,246,0.35)]
+          flex
+          items-center
+          justify-center
+        ">
 
-            {/* Phone 3 — right */}
-            <div className="absolute z-20"
-              style={{ right:"2%", top:"5%", animation:"floatY 6.5s ease-in-out infinite 1s" }}>
-              <div className="w-[130px] h-[250px] rounded-[24px] border border-white/10 overflow-hidden shadow-xl"
-                style={{ background:"linear-gradient(160deg,#0d0a14,#080810)", boxShadow:"0 20px 60px rgba(139,92,246,.2),inset 0 1px 0 rgba(255,255,255,.06)" }}>
-                <div className="h-5 bg-gradient-to-r from-violet-500/70 to-pink-600/70 flex items-center px-2.5 gap-1">
-                  <span className="text-[6px] text-white/90 font-semibold flex-1 text-center">📔 LifeDiary</span>
-                </div>
-                <div className="p-2.5 space-y-2">
-                  <div className="rounded-xl p-2 text-center" style={{ background:"rgba(139,92,246,.1)", border:"1px solid rgba(139,92,246,.2)" }}>
-                    <p className="text-[8px] font-bold text-violet-300">Your personal</p>
-                    <p className="text-[7px] text-white/40">journal for growth</p>
-                    <div className="mt-2 text-2xl">📔</div>
-                  </div>
-                  <div className="flex gap-1">
-                    {["Mood","AI","Private"].map(t => (
-                      <div key={t} className="flex-1 rounded py-0.5 text-center text-[5.5px] text-violet-300/70" style={{ background:"rgba(139,92,246,.1)" }}>{t}</div>
-                    ))}
-                  </div>
-                  <div className="rounded-lg py-1 px-1.5 text-center text-[6px] font-semibold" style={{ background:"linear-gradient(135deg,rgba(139,92,246,.4),rgba(168,85,247,.2))", border:"1px solid rgba(139,92,246,.3)", color:"#c4b5fd" }}>
-                    4.8★ · 10K+ Downloads
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating AI badge */}
-            <div className="absolute z-30 top-0 right-[22%]"
-              style={{ animation:"badge-pop .5s .9s both" }}>
-              <div className="flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-[#04040a]/80 backdrop-blur-sm px-2.5 py-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" style={{ animation:"ping2 1.4s ease-out infinite" }}/>
-                <span className="text-[9px] font-semibold text-cyan-300">AI Powered</span>
-              </div>
-            </div>
-
-            {/* Floating "Live" badge */}
-            <div className="absolute z-30 bottom-[18%] left-[14%]"
-              style={{ animation:"badge-pop .5s 1.1s both" }}>
-              <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-[#04040a]/80 backdrop-blur-sm px-2.5 py-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"/>
-                <span className="text-[9px] font-semibold text-emerald-300">Play Store · Live</span>
-              </div>
-            </div>
-          </div>
+          <span className="
+            text-[42px]
+            font-black
+            bg-gradient-to-br
+            from-violet-100
+            to-cyan-100
+            bg-clip-text
+            text-transparent
+          ">
+            AI
+          </span>
         </div>
-      </section>
+      </div>
+
+      {/* FLOATING STAR */}
+      <div className="
+        absolute
+        top-[10%]
+        right-[18%]
+        rotate-[14deg]
+        animate-[floatY2_8s_ease-in-out_infinite]
+      ">
+
+        <div className="
+          w-[66px]
+          h-[66px]
+          rounded-[22px]
+          border
+          border-fuchsia-400/20
+          bg-gradient-to-br
+          from-fuchsia-500/30
+          to-violet-500/10
+          backdrop-blur-2xl
+          shadow-[0_0_40px_rgba(217,70,239,0.35)]
+          flex
+          items-center
+          justify-center
+        ">
+          <span className="text-[28px] text-white">
+            ✦
+          </span>
+        </div>
+      </div>
+
+      {/* AI BADGE */}
+      <div className="
+        absolute
+        top-[28%]
+        right-[2%]
+        z-30
+      ">
+
+        <div className="
+          flex
+          items-center
+          gap-2
+          rounded-full
+          border
+          border-cyan-500/20
+          bg-[#070710]/70
+          backdrop-blur-xl
+          px-4
+          py-2
+        ">
+
+          <div className="
+            w-2
+            h-2
+            rounded-full
+            bg-cyan-400
+            animate-pulse
+          " />
+
+          <span className="
+            text-[11px]
+            font-semibold
+            text-cyan-300
+          ">
+            AI Powered
+          </span>
+        </div>
+      </div>
+
+      {/* LIVE BADGE */}
+      <div className="
+        absolute
+        bottom-[12%]
+        left-[16%]
+        z-30
+      ">
+
+        <div className="
+          flex
+          items-center
+          gap-2
+          rounded-full
+          border
+          border-emerald-500/20
+          bg-[#070710]/70
+          backdrop-blur-xl
+          px-4
+          py-2
+        ">
+
+          <div className="
+            w-2
+            h-2
+            rounded-full
+            bg-emerald-400
+            animate-pulse
+          " />
+
+          <span className="
+            text-[11px]
+            font-semibold
+            text-emerald-300
+          ">
+            Play Store · Live
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* ══════════════════════════════════════════════════════════════════
           PRODUCTS
